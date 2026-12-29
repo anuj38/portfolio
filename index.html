@@ -5,6 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Anuj Soni — SEO Specialist &amp; WordPress Website Manager</title>
   <meta name="description" content="SEO Specialist focusing on Content SEO, On-Page Optimization, WordPress Website Design & Management, and Google Search Console analytics. Creator of StarsCraze.com." />
+  <link rel="canonical" href="https://anuj38.github.io/portfolio/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://anuj38.github.io/portfolio/" />
+  <meta property="og:title" content="Anuj Soni — SEO Specialist &amp; WordPress Website Manager" />
+  <meta property="og:description" content="Content SEO, On-Page Optimization, WordPress Design & Management, and 16 months of verified Google Search Console case study data from StarsCraze.com (702K impressions, 11.9K clicks)." />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Anuj Soni — SEO Specialist &amp; WordPress Website Manager" />
+  <meta name="twitter:description" content="SEO Specialist portfolio featuring verified 16-month Google Search Console results from StarsCraze.com." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@500;600;700;800&family=Montserrat:ital,wght@0,700;0,800;1,800;1,900&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&display=swap" rel="stylesheet" />
@@ -117,6 +125,7 @@
       position: sticky;
       top: 0;
       z-index: 900;
+      background: var(--bg);
       background: color-mix(in srgb, var(--bg) 88%, transparent);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
@@ -187,7 +196,15 @@
 
     .nav-links a:hover { color: var(--accent); }
 
-    .theme-btn {
+    .nav-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .theme-btn,
+    .menu-btn {
       width: 40px;
       height: 40px;
       border-radius: 999px;
@@ -201,10 +218,40 @@
       transition: border-color 0.25s var(--ease), transform 0.25s var(--ease), background 0.25s var(--ease);
     }
 
-    .theme-btn:hover {
+    .theme-btn:hover,
+    .menu-btn:hover {
       border-color: var(--accent);
       transform: translateY(-1px);
     }
+
+    .menu-btn { display: none; }
+
+    /* Mobile Drawer */
+    .mobile-menu {
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+      padding: 14px 24px 18px;
+      background: var(--bg-elevated);
+      border-top: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .mobile-menu.open { display: flex; }
+
+    .mobile-menu a {
+      font-family: var(--font-ui);
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text);
+      padding: 10px 6px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .mobile-menu a:last-child { border-bottom: none; }
+    .mobile-menu a:hover { color: var(--accent); }
 
     /* Hero */
     .hero {
@@ -452,7 +499,7 @@
       transform: scale(1.025);
     }
 
-    /* Spaces Strip */
+    /* Spaces Strip & Section Kickers (Semantic H2) */
     .section-kicker {
       display: flex;
       align-items: center;
@@ -600,9 +647,10 @@
       to { transform: translateX(-50%); }
     }
 
-    /* Section Editorial Headings */
+    /* Section Editorial Headings (Semantic H2) */
     .editorial-heading {
       margin-bottom: 18px;
+      font-weight: normal;
     }
 
     .editorial-heading .line-serif {
@@ -635,7 +683,7 @@
       margin-bottom: 42px;
     }
 
-    /* Selected Work (Sticky Stacked Deck) */
+    /* Selected Work */
     .work-section {
       padding: 86px 0 80px;
     }
@@ -647,8 +695,6 @@
     }
 
     .work-card {
-      position: sticky;
-      top: 90px;
       background: var(--bg-elevated);
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
@@ -657,8 +703,15 @@
       transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease), border-color 0.3s var(--ease);
     }
 
-    .work-card:nth-child(2) { top: 108px; }
-    .work-card:nth-child(3) { top: 126px; }
+    /* Only enable sticky stacking on taller desktop screens so 13-inch laptops don't clip tall cards */
+    @media (min-width: 901px) and (min-height: 760px) {
+      .work-card {
+        position: sticky;
+        top: 90px;
+      }
+      .work-card:nth-child(2) { top: 108px; }
+      .work-card:nth-child(3) { top: 126px; }
+    }
 
     .work-card:hover {
       border-color: var(--accent);
@@ -1164,6 +1217,7 @@
       object-fit: cover;
       object-position: center 65%;
       border: 2px solid #2BB7AE;
+      flex-shrink: 0;
     }
 
     .chat-user-name {
@@ -1187,6 +1241,7 @@
       border-radius: 50%;
       background: #2BB7AE;
       display: inline-block;
+      flex-shrink: 0;
     }
 
     .chat-messages {
@@ -1257,12 +1312,13 @@
 
     .chat-input {
       flex: 1;
+      min-width: 0;
       background: rgba(255, 255, 255, 0.06);
       border: 1px solid rgba(255, 255, 255, 0.14);
       border-radius: 999px;
-      padding: 10px 16px;
+      padding: 10px 15px;
       color: #FFFFFF;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-family: var(--font-body);
       outline: none;
     }
@@ -1277,6 +1333,7 @@
       font-family: var(--font-ui);
       font-size: 0.8rem;
       font-weight: 800;
+      flex-shrink: 0;
       transition: background 0.2s ease;
     }
 
@@ -1302,6 +1359,7 @@
       font-size: 0.82rem;
       font-weight: 800;
       letter-spacing: 0.04em;
+      white-space: nowrap;
       transition: transform 0.2s var(--ease), background 0.2s ease;
     }
 
@@ -1321,6 +1379,7 @@
       font-family: var(--font-ui);
       font-size: 0.8rem;
       font-weight: 700;
+      white-space: nowrap;
       transition: border-color 0.2s ease, background 0.2s ease;
     }
 
@@ -1541,6 +1600,7 @@
       padding: 4px;
       border-radius: 999px;
       margin: 8px 0 16px;
+      flex-wrap: wrap;
     }
 
     .data-tab {
@@ -1591,10 +1651,10 @@
     /* Accessibility Floating Widget */
     .a11y-fab {
       position: fixed;
-      bottom: 22px;
-      right: 22px;
-      width: 48px;
-      height: 48px;
+      bottom: 20px;
+      right: 20px;
+      width: 46px;
+      height: 46px;
       border-radius: 50%;
       background: var(--bg-elevated);
       color: var(--text);
@@ -1611,8 +1671,8 @@
 
     .a11y-panel {
       position: fixed;
-      bottom: 80px;
-      right: 22px;
+      bottom: 76px;
+      right: 20px;
       width: 248px;
       background: var(--bg-elevated);
       border: 1px solid var(--border);
@@ -1683,11 +1743,16 @@
       .work-visual { border-right: none; border-bottom: 1px solid var(--border); }
       .tools-grid { grid-template-columns: 1fr; }
       .pillars-grid { grid-template-columns: 1fr; gap: 18px; }
-      .work-card { position: static; }
       .hero { padding: 38px 0 46px; }
       .hero-visual { margin-top: 8px; }
       .arch-wrap { max-width: 315px; }
       .nav-links { display: none; }
+      .menu-btn { display: inline-flex; }
+      .contact-section { padding-bottom: 84px; }
+      .chat-card, .form-card { padding: 20px; }
+      .a11y-fab { width: 42px; height: 42px; bottom: 14px; right: 14px; }
+      .a11y-panel { bottom: 64px; right: 14px; }
+      .modal-box { padding: 22px; }
     }
   </style>
 </head>
@@ -1714,16 +1779,34 @@
         <a href="#contact">Say Hi</a>
       </nav>
 
-      <button class="theme-btn" id="themeToggle" aria-label="Toggle Light and Dark Mode" title="Toggle theme">
-        <svg id="themeIconSun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="12" cy="12" r="4"></circle>
-          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
-        </svg>
-        <svg id="themeIconMoon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
-          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-        </svg>
-      </button>
+      <div class="nav-controls">
+        <button class="theme-btn" id="themeToggle" aria-label="Toggle Light and Dark Mode" title="Toggle theme">
+          <svg id="themeIconSun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg id="themeIconMoon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <button class="menu-btn" id="mobileMenuBtn" aria-label="Open Navigation Menu" aria-expanded="false" aria-controls="mobileMenu">
+          <svg id="menuIconOpen" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <path d="M4 7h16M4 12h16M4 17h16"></path>
+          </svg>
+          <svg id="menuIconClose" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" style="display:none;">
+            <path d="M6 6l12 12M18 6l-12 12"></path>
+          </svg>
+        </button>
+      </div>
     </div>
+
+    <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile Navigation">
+      <a href="#what-i-do">What I Do</a>
+      <a href="#work">Selected Work</a>
+      <a href="#tools">Tools &amp; Capabilities</a>
+      <a href="#contact">Say Hi</a>
+    </nav>
   </header>
 
   <main id="top">
@@ -1772,7 +1855,7 @@
     <!-- Spaces -->
     <section class="spaces-section reveal">
       <div class="container">
-        <div class="section-kicker">Spaces I've Worked In</div>
+        <h2 class="section-kicker">Spaces I've Worked In</h2>
         <div class="pill-row">
           <span class="space-pill">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
@@ -1797,7 +1880,7 @@
     <!-- What I Do -->
     <section id="what-i-do" class="what-i-do reveal">
       <div class="container">
-        <div class="section-kicker">What I Do</div>
+        <h2 class="section-kicker">What I Do</h2>
         <div class="pillars-grid">
           <article class="pillar">
             <div class="pillar-icon" aria-hidden="true">
@@ -1845,10 +1928,10 @@
     <!-- Selected Work -->
     <section id="work" class="work-section">
       <div class="container">
-        <div class="editorial-heading reveal">
+        <h2 class="editorial-heading reveal">
           <span class="line-serif">Selected</span>
           <span class="line-display">WORK</span>
-        </div>
+        </h2>
         <p class="section-lead reveal">
           One independent website built from scratch, 16 months of verified Google Search Console data (July 26, 2025 – November 25, 2026), and the practical SEO lessons behind the numbers.
         </p>
@@ -1858,7 +1941,7 @@
           <article class="work-card reveal">
             <div class="work-card-grid">
               <div class="work-visual">
-                <div class="chart-card">
+                <div class="chart-card" id="chartCard">
                   <div class="chart-header">
                     <span class="chart-title">GSC Performance (16 Months)</span>
                     <div class="chart-tabs" role="tablist" aria-label="Chart metric selector">
@@ -1881,7 +1964,7 @@
               <div class="work-body">
                 <div>
                   <div class="work-tags">WordPress Design · Content SEO · Indexing · GSC</div>
-                  <h2 class="work-title">StarsCraze.com — Built &amp; Managed Independently</h2>
+                  <h3 class="work-title">StarsCraze.com — Built &amp; Managed Independently</h3>
                   <p class="work-desc">
                     My first month after launch stayed at zero organic traffic while pages weren't getting indexed. Troubleshooting crawl and indexing issues built the repeatable keyword research, content, and on-page workflow behind this 16-month performance record.
                   </p>
@@ -1939,7 +2022,7 @@
               <div class="work-body">
                 <div>
                   <div class="work-tags">Verified GSC Exports · Queries · Pages · Devices</div>
-                  <h2 class="work-title">Top-Four Rankings &amp; Focused Organic Traffic</h2>
+                  <h3 class="work-title">Top-Four Rankings &amp; Focused Organic Traffic</h3>
                   <p class="work-desc">
                     Multiple targeted biography queries ranked inside Google's top four positions. Across the reporting period, just five selected articles accounted for <strong>5,501 clicks (46.4% of total site clicks)</strong> and <strong>100,254 impressions</strong>, led heavily by mobile searchers (avg. position 5.87 on Mobile).
                   </p>
@@ -1983,7 +2066,7 @@
               <div class="work-body">
                 <div>
                   <div class="work-tags">Audit Thinking · CTR Gaps · Completed vs. Planned</div>
-                  <h2 class="work-title">What the Data Taught Me Next</h2>
+                  <h3 class="work-title">What the Data Taught Me Next</h3>
                   <p class="work-desc">
                     Real SEO doesn't stop at publishing. Reviewing Search Console exports surfaced page-one articles earning 38K–52K impressions with low click-through rates, plus a wide Mobile (5.87) vs. Desktop (24.24) average position gap—clear opportunities for sharper titles, intent alignment, and internal linking.
                   </p>
@@ -2019,10 +2102,10 @@
     <!-- Tools & Capabilities -->
     <section id="tools" class="tools-section reveal">
       <div class="container">
-        <div class="editorial-heading">
+        <h2 class="editorial-heading">
           <span class="line-serif">Tools &amp;</span>
           <span class="line-display">CAPABILITIES</span>
-        </div>
+        </h2>
         <p class="section-lead">
           Practical stack used daily across keyword research, publishing, page speed audits, and search analytics—paired with transparent boundaries on what I specialize in.
         </p>
@@ -2099,10 +2182,10 @@
     <section id="contact" class="contact-section">
       <div class="container">
         <div class="contact-header">
-          <div class="editorial-heading" style="margin-bottom:0;">
+          <h2 class="editorial-heading" style="margin-bottom:0;">
             <span class="line-serif">Let's</span>
             <span class="line-display">TALK SEO</span>
-          </div>
+          </h2>
           <div class="spin-badge" aria-hidden="true">
             <svg viewBox="0 0 100 100">
               <defs>
@@ -2131,11 +2214,12 @@
 
             <div class="chat-messages" id="chatMessages" aria-live="polite">
               <div class="bubble bubble-bot">
-                Hi! Thanks for reading this far. Whether you're hiring for a full-time SEO role or need help improving a WordPress site's organic visibility, feel free to ask a quick question here—or click <strong>Email Me</strong> directly below.
+                Hi! Thanks for reading this far. Whether you're hiring for a full-time SEO role or need help improving a WordPress site's organic visibility, ask a quick question here—or click <strong>Email Me</strong> directly below.
               </div>
             </div>
 
             <div class="quick-chips">
+              <button class="quick-chip" data-q="Your expertise?">Your expertise?</button>
               <button class="quick-chip" data-q="Full-time roles?">Full-time roles?</button>
               <button class="quick-chip" data-q="Freelance services?">Freelance services?</button>
               <button class="quick-chip" data-q="StarsCraze results?">StarsCraze results?</button>
@@ -2143,7 +2227,7 @@
             </div>
 
             <form class="chat-input-row" id="chatForm">
-              <input type="text" class="chat-input" id="chatInput" placeholder="Ask about my SEO work, tools, or availability..." autocomplete="off" />
+              <input type="text" class="chat-input" id="chatInput" placeholder="Ask about expertise, tools, or roles..." autocomplete="off" />
               <button type="submit" class="chat-send-btn">Send</button>
             </form>
 
@@ -2157,7 +2241,7 @@
           </div>
 
           <!-- Contact Form -->
-          <div class="form-card">
+          <div class="form-card" id="directFormCard">
             <h3>Send a direct note</h3>
             <p class="form-sub">Pick what brings you here and send a message straight to <strong>anujsoniconnect@gmail.com</strong>.</p>
 
@@ -2328,8 +2412,8 @@
   </div>
 
   <!-- Floating Accessibility Widget -->
-  <button class="a11y-fab" id="a11yBtn" aria-label="Accessibility Options" title="Accessibility Options">
-    <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <button class="a11y-fab" id="a11yBtn" aria-label="Accessibility Options" aria-expanded="false" aria-controls="a11yPanel" title="Accessibility Options">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
       <circle cx="12" cy="4.5" r="1.8"></circle>
       <path d="M5 8.5h14"></path>
       <path d="M12 8.5v5.5"></path>
@@ -2361,7 +2445,8 @@
     const progressEl = document.getElementById('scrollProgress');
     window.addEventListener('scroll', () => {
       const h = document.documentElement;
-      const pct = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
+      const denom = h.scrollHeight - h.clientHeight;
+      const pct = denom > 0 ? (h.scrollTop / denom) * 100 : 0;
       progressEl.style.width = Math.min(100, Math.max(0, pct)) + '%';
     }, { passive: true });
 
@@ -2382,6 +2467,22 @@
     themeToggle.addEventListener('click', () => {
       const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
       applyTheme(next);
+    });
+
+    // 2b. Mobile Navigation Drawer
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const menuIconOpen = document.getElementById('menuIconOpen');
+    const menuIconClose = document.getElementById('menuIconClose');
+    function setMobileMenu(open) {
+      mobileMenu.classList.toggle('open', open);
+      mobileMenuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      menuIconOpen.style.display = open ? 'none' : 'block';
+      menuIconClose.style.display = open ? 'block' : 'none';
+    }
+    mobileMenuBtn.addEventListener('click', () => setMobileMenu(!mobileMenu.classList.contains('open')));
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => setMobileMenu(false));
     });
 
     // 3. Scroll Reveal
@@ -2421,11 +2522,17 @@
       { m: 'Nov 26', clicks: 309, impressions: 39673, avg_pos: 6.6, ctr: '0.78%' }
     ];
 
+    const chartCard = document.getElementById('chartCard');
     const chartSvg = document.getElementById('gscChart');
     const chartTooltip = document.getElementById('chartTooltip');
     const chartNote = document.getElementById('chartNote');
 
+    function hideChartTooltip() {
+      chartTooltip.classList.remove('visible');
+    }
+
     function renderChart(metric) {
+      hideChartTooltip();
       const W = 460, H = 200, padL = 36, padR = 14, padT = 18, padB = 28;
       const plotW = W - padL - padR;
       const plotH = H - padT - padB;
@@ -2461,7 +2568,7 @@
       let dots = '';
       monthlyData.forEach((d, i) => {
         const [cx, cy] = pts[i];
-        dots += `<circle cx="${cx}" cy="${cy}" r="10" fill="transparent" class="chart-hit" data-idx="${i}" style="cursor:pointer;" />`;
+        dots += `<circle cx="${cx}" cy="${cy}" r="11" fill="transparent" class="chart-hit" data-idx="${i}" style="cursor:pointer;" />`;
         dots += `<circle cx="${cx}" cy="${cy}" r="3.4" fill="#168B84" stroke="#FFFFFF" stroke-width="1.4" pointer-events="none" />`;
       });
 
@@ -2482,7 +2589,8 @@
       chartNote.textContent = isInverted ? 'Higher on chart = better Google rank' : 'Hover or tap any month point';
 
       chartSvg.querySelectorAll('.chart-hit').forEach(hit => {
-        const show = () => {
+        const show = (ev) => {
+          ev.stopPropagation();
           const d = monthlyData[Number(hit.dataset.idx)];
           chartTooltip.innerHTML = `<strong>${d.m}</strong> · ${d.clicks.toLocaleString()} clicks · ${d.impressions.toLocaleString()} imp · Pos ${d.avg_pos}`;
           chartTooltip.classList.add('visible');
@@ -2491,6 +2599,11 @@
         hit.addEventListener('click', show);
       });
     }
+
+    chartSvg.addEventListener('mouseleave', hideChartTooltip);
+    document.addEventListener('click', (e) => {
+      if (chartCard && !chartCard.contains(e.target)) hideChartTooltip();
+    });
 
     document.querySelectorAll('.chart-tab').forEach(btn => {
       btn.addEventListener('click', () => {
@@ -2505,27 +2618,27 @@
     });
     renderChart('clicks');
 
-    // 5. Modals & Inner Data Tabs
+    // 5. Modals (with background scroll lock) & Inner Data Tabs
+    function openModal(m) {
+      if (!m) return;
+      m.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeAllModals() {
+      document.querySelectorAll('.modal-overlay.open').forEach(m => m.classList.remove('open'));
+      document.body.style.overflow = '';
+    }
+
     document.querySelectorAll('[data-modal]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const m = document.getElementById(btn.dataset.modal);
-        if (m) m.classList.add('open');
-      });
+      btn.addEventListener('click', () => openModal(document.getElementById(btn.dataset.modal)));
     });
 
     document.querySelectorAll('.modal-overlay').forEach(overlay => {
       overlay.addEventListener('click', (e) => {
         if (e.target === overlay || e.target.classList.contains('modal-close')) {
-          overlay.classList.remove('open');
+          closeAllModals();
         }
       });
-    });
-
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') {
-        document.querySelectorAll('.modal-overlay.open').forEach(m => m.classList.remove('open'));
-        document.getElementById('a11yPanel').classList.remove('open');
-      }
     });
 
     document.querySelectorAll('.data-tab').forEach(tab => {
@@ -2539,29 +2652,51 @@
       });
     });
 
-    // 6. Interactive Mini-Chat
+    // 6. Upgraded Interactive Mini-Chat
     const chatMessages = document.getElementById('chatMessages');
     const chatForm = document.getElementById('chatForm');
     const chatInput = document.getElementById('chatInput');
 
     function getReply(q) {
-      const text = q.toLowerCase();
-      if (text.includes('full-time') || text.includes('role') || text.includes('job') || text.includes('hire')) {
-        return "I'm open to full-time SEO Specialist, Content SEO, and WordPress SEO roles (remote or Bhopal-based). You can reach me directly at anujsoniconnect@gmail.com or via LinkedIn.";
+      const text = q.toLowerCase().trim();
+
+      if (/\b(expertise|expert|skill|skills|specialt|strength|what do you do|what can you do|focus|good at|seo)\b/.test(text) && !/\b(full[- ]?time|job|hire|freelance|price|cost|rate|backlink)\b/.test(text)) {
+        return "My core expertise is Content SEO, On-Page Optimization, Keyword & Search Intent Research, Competitor Gap Analysis, WordPress Website Design & Speed Optimization, and Google Search Console Analytics. Everything is backed by 16 months of hands-on ownership at StarsCraze.com.";
       }
-      if (text.includes('freelance') || text.includes('service') || text.includes('audit') || text.includes('client') || text.includes('price')) {
-        return "I take on remote freelance projects for on-page SEO audits, keyword & intent research, SEO content optimization, WordPress layout/speed improvements, and GSC diagnostics. Send your site URL via the form or Email Me ↗!";
+      if (/\b(tool|tools|stack|software|tech|plugin|lighthouse|pagespeed|canva|html|css)\b/.test(text)) {
+        return "Daily stack: Google Search Console, Google Trends, WordPress (theme design, caching & image optimization), PageSpeed Insights, Google Lighthouse, Canva, plus a working HTML/CSS/JS foundation from my B.Tech in Computer Science.";
       }
-      if (text.includes('starscraze') || text.includes('result') || text.includes('data') || text.includes('gsc') || text.includes('traffic')) {
-        return "Across 16 months in Google Search Console (Jul 2025 – Nov 2026), StarsCraze.com recorded 702K search impressions, 11.9K organic clicks, 1.7% avg CTR, and 10.5 avg position—with multiple targeted queries ranking inside Google's top four.";
+      if (/\b(wordpress|website|speed|design|theme|layout|performance)\b/.test(text)) {
+        return "I build and manage WordPress sites from scratch—focusing on readable mobile-first layouts, clean heading structure, caching, image compression, and Lighthouse / PageSpeed performance tuning.";
       }
-      if (text.includes('contact') || text.includes('email') || text.includes('linkedin')) {
-        return "Best way to reach me is anujsoniconnect@gmail.com (hit the 'Email Me ↗' button right below) or connect on LinkedIn at linkedin.com/in/anuj-sonii/.";
+      if (/\b(backlink|off[- ]?page|link building|domain authority|\bda\b|limitation|weakness)\b/.test(text)) {
+        return "To keep things transparent: my hands-on strength is On-Page SEO, Content SEO, WordPress, and Search Console diagnostics. I understand third-party Domain Authority metrics (not a Google ranking factor) and E-E-A-T concepts, while my direct backlink-building experience so far is limited.";
       }
-      if (text.includes('backlink') || text.includes('da') || text.includes('off-page')) {
-        return "To keep things honest: my core strength is On-Page SEO, Content SEO, WordPress, and Search Console analysis. I'm familiar with third-party DA metrics (not a Google ranking factor) and have limited hands-on backlink-building experience so far.";
+      if (/\b(full[- ]?time|role|roles|job|jobs|hire|hiring|resume|cv|opportunity|opportunities)\b/.test(text)) {
+        return "I'm open to full-time SEO Specialist, Content SEO, and WordPress SEO roles (remote or Bhopal-based). You can reach me directly at anujsoniconnect@gmail.com or connect on LinkedIn.";
       }
-      return "Thanks for asking! For specifics on a role or project, hit 'Email Me ↗' below or drop a note in the form on the right—I reply promptly from anujsoniconnect@gmail.com.";
+      if (/\b(freelance|service|services|audit|client|project|projects|price|pricing|rate|rates|cost|charge)\b/.test(text)) {
+        return "I take on remote freelance projects for on-page SEO audits, keyword & content roadmaps, WordPress speed/layout improvements, and Google Search Console diagnostics. Share your site URL via 'Email Me ↗' or the contact form here for a tailored quote.";
+      }
+      if (/\b(starscraze|result|results|data|gsc|traffic|metric|metrics|rank|ranking|rankings|case study|proof|portfolio|impression|click)\b/.test(text)) {
+        return "Across 16 months in Google Search Console (Jul 2025 – Nov 2026), StarsCraze.com earned 702K search impressions, 11.9K organic clicks, 1.7% avg CTR, and 10.5 avg position—with multiple targeted queries ranking inside Google's top four and 5.87 avg position on Mobile.";
+      }
+      if (/\b(background|about|who are you|education|degree|college|b\.?tech|experience|story)\b/.test(text)) {
+        return "I graduated with a B.Tech in Computer Science (2022) and shifted from pure coding into practical SEO—building StarsCraze.com independently from zero-traffic indexing fixes to 702K verified Search Console impressions.";
+      }
+      if (/\b(location|where|bhopal|india|remote|relocate|city|timezone)\b/.test(text)) {
+        return "I'm based in Bhopal, India, and work smoothly with remote teams and international clients, as well as local full-time opportunities.";
+      }
+      if (/\b(contact|email|mail|linkedin|reach|connect|talk|call)\b/.test(text)) {
+        return "Best way to reach me is anujsoniconnect@gmail.com (hit the 'Email Me ↗' button below) or on LinkedIn at linkedin.com/in/anuj-sonii/.";
+      }
+      if (/^(hi|hello|hey|namaste|hii+|hola)\b/.test(text)) {
+        return "Hey there! Ask me about my SEO expertise, tools, StarsCraze.com results, full-time roles, or freelance services—or hit 'Email Me ↗' below anytime.";
+      }
+      if (/\b(thanks|thank you|thx|awesome|great|nice|cool|good)\b/.test(text)) {
+        return "Glad to help! Whenever you're ready to connect, click 'Email Me ↗' below or send a quick note through the contact form.";
+      }
+      return "Good question! I can tell you about my SEO expertise, tools, StarsCraze.com data, full-time availability, or freelance services—or you can hit 'Email Me ↗' below or use the contact form here to message me directly at anujsoniconnect@gmail.com.";
     }
 
     function pushChat(question) {
@@ -2578,7 +2713,7 @@
         b.textContent = getReply(clean);
         chatMessages.appendChild(b);
         chatMessages.scrollTop = chatMessages.scrollHeight;
-      }, 260);
+      }, 240);
       chatMessages.scrollTop = chatMessages.scrollHeight;
     }
 
@@ -2668,10 +2803,19 @@
       formStatus.textContent = 'Opening your email app to anujsoniconnect@gmail.com...';
     });
 
-    // 8. Accessibility Panel
+    // 8. Accessibility Panel (with outside-click close + Escape)
     const a11yBtn = document.getElementById('a11yBtn');
     const a11yPanel = document.getElementById('a11yPanel');
-    a11yBtn.addEventListener('click', () => a11yPanel.classList.toggle('open'));
+    function setA11yOpen(open) {
+      a11yPanel.classList.toggle('open', open);
+      a11yBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
+    a11yBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      setA11yOpen(!a11yPanel.classList.contains('open'));
+    });
+    a11yPanel.addEventListener('click', (e) => e.stopPropagation());
+    document.addEventListener('click', () => setA11yOpen(false));
 
     document.querySelectorAll('[data-a11y]').forEach(btn => {
       btn.addEventListener('click', () => {
@@ -2680,6 +2824,14 @@
         btn.classList.toggle('on', on);
         btn.textContent = on ? 'On' : 'Off';
       });
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeAllModals();
+        setA11yOpen(false);
+        setMobileMenu(false);
+      }
     });
   </script>
 </body>
